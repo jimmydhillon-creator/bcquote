@@ -1,0 +1,26 @@
+.bcq-table-wrap{max-width:100%;overflow-x:auto;margin:1.5rem 0;border:1px solid #d5e1eb;border-radius:12px;background:#fff}
+.bcq-table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.55;text-align:left}
+.bcq-table caption{caption-side:top;text-align:left;padding:1rem;font-weight:700;color:#14334d;background:#f0f6fa}
+.bcq-table th,.bcq-table td{padding:1rem;vertical-align:top;border-bottom:1px solid #d5e1eb;overflow-wrap:anywhere;min-width:150px}
+.bcq-table thead th{background:#e8f1f7;color:#14334d}
+.bcq-table tbody th{font-weight:650;color:#14334d;width:22%}
+.bcq-table tr:last-child>*{border-bottom:0}
+.bcq-table a{color:#164f7b;text-decoration:underline}
+.bcq-answer-box{padding:1.5rem;margin-top:1.5rem;border-left:4px solid #2871a4;background:#f1f7fb;border-radius:8px}
+.bcq-table-wrap:focus-visible{outline:3px solid #427fbb;outline-offset:3px}
+@media(max-width:600px){.bcq-table th,.bcq-table td{padding:.8rem;min-width:140px}.bcq-table-wrap{font-size:.9rem}}
+@media print{header,footer,.article-final-cta-v47,#portfolio-consent{display:none!important}.bcq-table-wrap{overflow:visible;border:0}.bcq-table th,.bcq-table td{min-width:0;padding:.5rem}.article-wrap-v47{max-width:none}}
+
+/* Keep the logo, request button and menu inside narrow phone viewports. */
+@media(max-width:480px){
+ .v48-nav,.v49-nav{gap:8px;min-width:0}
+ .v48-logo,.v49-logo{min-width:0;flex:1 1 110px}
+ .v48-logo img,.v49-logo img{max-width:100%;width:120px;height:auto}
+ .v48-header-cta,.v49-header-cta{flex:0 1 auto;min-width:0;padding:9px 10px;font-size:12px;white-space:normal}
+ .bcq-menu-toggle{flex:0 0 auto;margin-left:0;padding:8px;min-width:58px}
+}
+/* Allow grid items and native form controls to shrink to the phone's content width. */
+.v48-hero-grid>*,.landing-hero-grid>*,.v73-quote-grid>*,.v73-quote-layout>*,.v73-quote-copy,.v48-form-card,.compact-quote-card{min-width:0;max-width:100%}
+.quote-wizard-form,.quote-wizard,.wizard-stage,.wizard-step-fields,.wizard-card-head-main{min-width:0;max-width:100%}
+.quote-wizard-form input,.quote-wizard-form select,.quote-wizard-form textarea{min-width:0;max-width:100%}
+.ad-landing-hero .trust-pill{color:#163451;background:#eef5fc;border-color:#d5e1eb}

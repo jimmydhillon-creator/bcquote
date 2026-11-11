@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-labelledby="title desc">
+  <title id="title">BC Quote</title><desc id="desc">BC Quote home services referral logo</desc>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0b3b82"/></linearGradient>
+  </defs>
+  <g transform="translate(4,10)">
+    <path d="M8 35 43 8l35 27" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 31v36h48V31" fill="none" stroke="#0b3b82" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M31 46h14v14H31zM49 46h14v14H49z" fill="#2563eb"/>
+    <circle cx="72" cy="61" r="15" fill="#16a34a" stroke="#fff" stroke-width="4"/>
+    <path d="m65 61 5 5 10-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="100" y="62" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#0b1f3a">BC</text>
+  <text x="158" y="62" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#2563eb">Quote</text>
+</svg>

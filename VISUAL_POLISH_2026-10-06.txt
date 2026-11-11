@@ -1,0 +1,10 @@
+VISUAL POLISH — 2026-10-06
+
+Source build: BCQuote_V85_700_900_SUBSTANTIVE_CONTENT_RESTORATION_NETLIFY_READY_2026-09-28(1)
+Status: SAVED / NOT DEPLOYED
+
+Changes:
+- Compact analytics bar only.
+- Navy/orange conversion hero and matching flow deliberately unchanged.
+
+No legal/factual/SEO content was intentionally changed by this visual pass.

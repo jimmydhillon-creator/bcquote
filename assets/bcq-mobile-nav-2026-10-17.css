@@ -1,0 +1,13 @@
+/* Responsive primary-navigation repair; no claims, forms or lead routing changed. */
+.bcq-menu-toggle{display:none;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:9px 12px;border:1px solid #b7c7d7;border-radius:10px;background:#fff;color:#123451;font:600 14px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.bcq-menu-toggle:focus-visible{outline:3px solid #427fbb;outline-offset:3px}
+@media(max-width:900px){
+ .bcq-menu-toggle{display:inline-flex!important;order:3;margin-left:8px}
+ .v48-header,.v49-header,.site-header{position:relative;z-index:50}
+ .v48-header .v48-shell,.v49-header .v49-shell{position:relative}
+ header .bcq-main-nav{display:none!important}
+ header .bcq-main-nav.bcq-nav-open{display:flex!important;flex-direction:column!important;align-items:stretch!important;position:absolute!important;inset:auto 12px auto 12px!important;top:calc(100% - 2px)!important;width:auto!important;min-width:220px!important;max-height:min(70vh,480px);overflow:auto;padding:12px!important;border:1px solid #d5e1eb;border-radius:12px;background:#fff!important;box-shadow:0 18px 42px rgba(8,38,58,.18);z-index:999!important;gap:0!important}
+ header .bcq-main-nav.bcq-nav-open a{display:block!important;color:#193b55!important;padding:12px 13px!important;border-radius:7px;font-size:16px!important;text-decoration:none!important}
+ header .bcq-main-nav.bcq-nav-open a:focus-visible,header .bcq-main-nav.bcq-nav-open a:hover{background:#eaf3fa!important;outline:2px solid transparent}
+ .v48-nav,.v49-nav{flex-wrap:nowrap}
+}

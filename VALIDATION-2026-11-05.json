@@ -1,0 +1,157 @@
+{
+  "html_pages": 191,
+  "sitemap_urls": 187,
+  "preserved_server_functions": 4,
+  "static_errors": [],
+  "browser_views": [
+    {
+      "width": 1440,
+      "page": "/",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/roofing",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/roofing-burnaby",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/roofing-langley",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/home-services-burnaby",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/compare-roofing-quotes-bc",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/roofing-permits-lower-mainland",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/roof-replacement-cost-bc",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "page": "/worksafebc-homeowner-contractor-guide",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/roofing",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/roofing-burnaby",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/roofing-langley",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/home-services-burnaby",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/compare-roofing-quotes-bc",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/roofing-permits-lower-mainland",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/roof-replacement-cost-bc",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "page": "/worksafebc-homeowner-contractor-guide",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/roofing",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/roofing-burnaby",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/roofing-langley",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/home-services-burnaby",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/compare-roofing-quotes-bc",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/roofing-permits-lower-mainland",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/roof-replacement-cost-bc",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "page": "/worksafebc-homeowner-contractor-guide",
+      "overflow": false
+    }
+  ],
+  "browser_errors": [],
+  "valid_form_payloads_tested": 2,
+  "estimator_handoffs_tested": 2,
+  "worksheet_link_and_file_tested": true,
+  "no_javascript_content_and_form_tested": true,
+  "browser_preview_method": "Local HTML with local CSS, JavaScript and images inlined; no production network requests or leads sent.",
+  "passed": true,
+  "javascript_syntax_checks": {
+    "files": 9,
+    "errors": 0
+  },
+  "production_delivery_tested": false,
+  "production_deployed": false,
+  "date": "2026-11-05"
+}
