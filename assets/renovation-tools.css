@@ -1,0 +1,61 @@
+.planning-tool { margin-block: 1.5rem; }
+.planning-inputs, .planning-quote-grid, .planning-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.planning-quote-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); }
+.planning-tool fieldset, .planning-quote-card, .planning-directory > li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  background: #fff;
+}
+.planning-tool label { display: block; font-weight: 600; }
+.planning-tool input, .planning-tool select, .planning-tool textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-block: .25rem .65rem;
+  padding: .55rem;
+  border: 1px solid #64748b;
+  border-radius: .35rem;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+.planning-tool output { display: block; margin-block: .75rem; font-weight: 700; }
+.planning-tool [hidden] { display: none !important; }
+.planning-tool table { width: 100%; border-collapse: collapse; }
+.planning-tool caption { text-align: start; font-weight: 700; margin-block-end: .5rem; }
+.planning-tool th, .planning-tool td {
+  text-align: start;
+  padding: .45rem;
+  border-bottom: 1px solid #cbd5e1;
+  overflow-wrap: anywhere;
+}
+.planning-tool td { font-variant-numeric: tabular-nums; }
+.planning-directory { padding: 0; list-style: none; }
+.planning-directory li a { font-weight: 700; }
+.planning-quote-card { overflow-wrap: anywhere; }
+.planning-quote-card dl { margin-block: .75rem; }
+.planning-quote-card dl div { padding: .35rem 0; border-bottom: 1px solid #e2e8f0; }
+.planning-quote-card dt { font-weight: 600; }
+.planning-quote-card dd { margin-inline-start: 0; white-space: pre-wrap; }
+
+@media print {
+  body.print-quote-comparison > :not(main),
+  body.print-quote-comparison main > :not(.article-section-v47),
+  body.print-quote-comparison .article-section-v47 > :not(.article-wrap-v47),
+  body.print-quote-comparison .article-wrap-v47 > :not(#quote-comparison-tool),
+  body.print-quote-comparison #quote-comparison-tool > :not(#quote-comparison-results),
+  body.print-quote-comparison #quote-comparison-results button {
+    display: none !important;
+  }
+  body.print-quote-comparison .article-wrap-v47 { width: 100%; max-width: none; }
+  body.print-quote-comparison .planning-quote-grid { display: block; }
+  body.print-quote-comparison .planning-quote-card { margin-bottom: .75rem; }
+  body.print-quote-comparison .planning-quote-card dl div { break-inside: avoid; }
+}
