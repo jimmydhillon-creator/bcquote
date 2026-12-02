@@ -50,12 +50,23 @@
     const host = form.closest('.quote-card,.compact-quote-card,.v48-form-card,.v49-form-card') || form.parentElement;
     if (host) host.classList.add('wizard-host');
 
-    const projectFields = collectFields(form, ['Service category','Service need','Roofing need','City','Timeline']);
+    const projectFields = collectFields(form, ['Service category','Service need','Roofing need','City','Timeline','Project details']);
     const visibleProject = projectFields.filter(field => {
       const input = inputFor(field);
       return input && input.type !== 'hidden';
     });
-    const contactFields = collectFields(form, ['Name','Phone','email','Postal code','Project details']);
+    const contactFields = collectFields(form, ['Name','Phone','email','Postal code']);
+    // Keep field names and Netlify routing unchanged; make optional inputs explicit.
+    const email = form.elements.namedItem('email');
+    if (email && !email.required) {
+      const label = email.closest('.field')?.querySelector('label');
+      if (label && !/optional/i.test(label.textContent)) label.textContent += ' (optional)';
+    }
+    const phone = form.elements.namedItem('Phone');
+    if (phone && phone.type === 'tel') {
+      // Escape literal punctuation for modern HTML pattern Unicode-sets syntax.
+      phone.pattern = "(?:\\+?1[ .\\-]?)?(?:\\([2-9][0-9]{2}\\)|[2-9][0-9]{2})[ .\\-]?[2-9][0-9]{2}[ .\\-]?[0-9]{4}";
+    }
     const consent = q(form, '.consent');
     const originalSubmit = q(form, 'button[type="submit"],input[type="submit"]');
     const formNext = q(form, '.form-next');
@@ -67,14 +78,14 @@
       <div class="wizard-card-head"><div class="wizard-card-head-main"><strong>${requestTitle(form)}</strong><span>Step <b>1</b> of 2</span></div><div class="wizard-progress" aria-hidden="true"><i></i></div><div class="wizard-progress-labels" aria-hidden="true"><span>Project</span><span>Contact</span></div></div>
       <section class="wizard-stage" data-step="1">
         <div class="wizard-step-fields"></div>
-        <div class="wizard-actions"><button type="button" class="btn btn-primary wizard-next">Continue →</button></div>
-        <p class="wizard-note">Free · no obligation · your request stays focused on one match</p>
+        <div class="wizard-actions"><button type="button" class="btn btn-primary wizard-next">Continue to contact details →</button></div>
+        <p class="wizard-note">No contact details required on this step. Nothing is sent until you submit the request.</p>
       </section>
       <section class="wizard-stage" data-step="2">
         <div class="wizard-step-fields"></div>
         <div class="wizard-consent-slot"></div>
         <div class="wizard-actions"><button type="button" class="btn wizard-back">← Back</button><div class="wizard-submit-slot"></div></div>
-        <p class="wizard-note wizard-note-final">We share this request only with the contractor selected for the match.</p><div class="wizard-next-slot"></div>
+        <p class="wizard-note wizard-note-final">If a suitable contractor is available, BC Quote may share your project and contact details with that one contractor. No match or response time is guaranteed.</p><div class="wizard-next-slot"></div>
       </section>`;
     form.appendChild(wizard);
 
@@ -94,7 +105,7 @@
 
     let current = visibleProject.length ? 1 : 2;
     const stepNum = q(wizard, '.wizard-card-head b');
-    const stepText = q(wizard, '.wizard-card-head span');
+    
     const title = q(wizard, '.wizard-card-head strong');
 
     function updateTitle() {
@@ -108,10 +119,14 @@
       updateTitle();
       qa(wizard, '.wizard-stage').forEach(stage => stage.classList.toggle('is-active', Number(stage.dataset.step) === step));
       if (stepNum) stepNum.textContent = String(step);
-      if (stepText) stepText.lastChild; // keeps text node intact
+
       if (shouldScroll) {
         const active = q(wizard, `[data-step="${step}"]`);
-        if (active) active.scrollIntoView({block:'nearest', behavior:'smooth'});
+        if (active) {
+          active.scrollIntoView({block:'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+          const first = active.querySelector('.wizard-step-fields input:not([type="hidden"]), .wizard-step-fields select, .wizard-step-fields textarea');
+          if (first) first.focus({preventScroll:true});
+        }
       }
     }
     show(current, false);
@@ -123,6 +138,25 @@
     if (next) next.addEventListener('click', () => {
       if (validateFields(visibleProject)) { if(window.bcqTrack) window.bcqTrack('bcq_quote_step_2',{service:serviceLabel(form),city:(form.elements.namedItem('City')||{}).value||'',timeline:(form.elements.namedItem('Timeline')||{}).value||''}); show(2); }
     });
+    // Enter on the first step should advance rather than trigger native validation
+    // of contact fields that are still hidden. Textareas retain normal Enter behavior.
+    wizard.addEventListener('keydown', event => {
+      if (current === 1 && event.key === 'Enter' && event.target.tagName === 'INPUT' && event.target.type !== 'button') {
+        event.preventDefault();
+        if (next) next.click();
+      }
+    });
+    // Native form validation remains enabled. Reveal the first invalid stage
+    // before the browser attempts to focus a control in that stage.
+    let invalidStageRevealed = false;
+    form.addEventListener('invalid', event => {
+      if (invalidStageRevealed) return;
+      const stage = event.target.closest('.wizard-stage');
+      if (!stage) return;
+      invalidStageRevealed = true;
+      if (Number(stage.dataset.step) !== current) show(Number(stage.dataset.step), false);
+      queueMicrotask(() => { invalidStageRevealed = false; });
+    }, true);
     const back = q(wizard, '.wizard-back');
     if (back) back.addEventListener('click', () => show(1));
 
@@ -134,6 +168,12 @@
         return;
       }
       const finalFields = contactFields.concat(consent ? [consent] : []);
+      if (!visibleProject.every(field => qa(field, 'input,select,textarea').every(control => control.checkValidity()))) {
+        event.preventDefault();
+        show(1, false);
+        validateFields(visibleProject);
+        return;
+      }
       if (!validateFields(finalFields)) event.preventDefault();
     });
   }
