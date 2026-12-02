@@ -67,6 +67,10 @@
       // Escape literal punctuation for modern HTML pattern Unicode-sets syntax.
       phone.pattern = "(?:\\+?1[ .\\-]?)?(?:\\([2-9][0-9]{2}\\)|[2-9][0-9]{2})[ .\\-]?[2-9][0-9]{2}[ .\\-]?[0-9]{4}";
     }
+    const postal = form.elements.namedItem('Postal code');
+    if (postal && postal.hasAttribute('pattern')) {
+      postal.pattern = "[A-Za-z][0-9][A-Za-z][ \\-]?[0-9][A-Za-z][0-9]";
+    }
     const consent = q(form, '.consent');
     const originalSubmit = q(form, 'button[type="submit"],input[type="submit"]');
     const formNext = q(form, '.form-next');
@@ -79,7 +83,7 @@
       <section class="wizard-stage" data-step="1">
         <div class="wizard-step-fields"></div>
         <div class="wizard-actions"><button type="button" class="btn btn-primary wizard-next">Continue to contact details →</button></div>
-        <p class="wizard-note">No contact details required on this step. Nothing is sent until you submit the request.</p>
+        <p class="wizard-note">No contact details required on this step. Your project request is not submitted until the final step.</p>
       </section>
       <section class="wizard-stage" data-step="2">
         <div class="wizard-step-fields"></div>
