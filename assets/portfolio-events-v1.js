@@ -17,7 +17,8 @@
     }
   });
   document.addEventListener('submit', function(e){
-    var f=e.target.closest('form'); if(!f) return;
+    var f=e.target.closest('form');
+    if(!f || f.method.toLowerCase() !== 'post' || !(f.hasAttribute('data-netlify') || f.querySelector('input[name="form-name"]'))) return;
     var service=(f.querySelector('[name="Service"]')||f.querySelector('[name="service"]'));
     var city=(f.querySelector('[name="City"]')||f.querySelector('[name="city"]'));
     portfolioTrack('generate_lead',{form_name:f.getAttribute('name')||f.id||'form',service:service?service.value:'',city:city?city.value:'',page_path:location.pathname});
