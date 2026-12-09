@@ -1,26 +1,8 @@
 (function(){
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function(){dataLayer.push(arguments);};
-  window.portfolioTrack = window.portfolioTrack || function(name, params){
-    try { window.gtag('event', name, Object.assign({site: document.documentElement.dataset.analyticsSite || location.hostname}, params || {})); } catch(e) {}
-  };
-  function once(el,key,fn){ if(!el || el.dataset[key]) return; el.dataset[key]='1'; fn(); }
-  document.addEventListener('focusin', function(e){
-    var f=e.target.closest('form'); if(f) once(f,'analyticsStarted',function(){portfolioTrack('form_start',{form_name:f.getAttribute('name')||f.id||'form',page_path:location.pathname});});
-  });
-  document.addEventListener('click', function(e){
-    var n=e.target.closest('[data-next]'); if(n){var f=n.closest('form'); portfolioTrack('form_step',{form_name:(f&&f.getAttribute('name'))||'form',page_path:location.pathname});}
-    var a=e.target.closest('a[href]'); if(a){
-      var href=a.getAttribute('href')||'';
-      if(/^https?:\/\//i.test(href) && !href.includes(location.hostname)) portfolioTrack('outbound_click',{link_url:href,link_text:(a.textContent||'').trim().slice(0,100),page_path:location.pathname});
-      if(a.dataset.portfolioHandoff) portfolioTrack('matching_handoff_click',{destination:a.dataset.portfolioHandoff,project:document.body.dataset.model||'',page_path:location.pathname});
-    }
-  });
-  document.addEventListener('submit', function(e){
-    var f=e.target.closest('form');
-    if(!f || f.method.toLowerCase() !== 'post' || !(f.hasAttribute('data-netlify') || f.querySelector('input[name="form-name"]'))) return;
-    var service=(f.querySelector('[name="Service"]')||f.querySelector('[name="service"]'));
-    var city=(f.querySelector('[name="City"]')||f.querySelector('[name="city"]'));
-    portfolioTrack('generate_lead',{form_name:f.getAttribute('name')||f.id||'form',service:service?service.value:'',city:city?city.value:'',page_path:location.pathname});
-  }, true);
+  function track(name,params){if(window.PortfolioAnalyticsConsent?.status()!=='granted')return;window.portfolioTrack?.(name,params);}
+  function quoteForm(f){return f&&f.method.toLowerCase()==='post'&&['home-service-quote','roofing-quote'].includes(f.getAttribute('name'));}
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href')||'';if(/^https?:\/\//i.test(href)){try{var u=new URL(href);if(u.origin!==location.origin)track('outbound_click',{link_url:u.origin+u.pathname,page_path:location.pathname});}catch(_){}}});
+  document.addEventListener('submit',function(e){var f=e.target.closest('form');if(!quoteForm(f)||e.defaultPrevented)return;var service=f.elements.namedItem('Service category');var city=f.elements.namedItem('City');track('quote_submit_attempt',{form_name:f.name,service:service?.value||(f.name==='roofing-quote'?'Roofing':''),city:city?.value||'',page_path:location.pathname});if(window.PortfolioAnalyticsConsent?.status()==='granted'){try{sessionStorage.setItem('bcq_pending_confirmation',JSON.stringify({time:Date.now(),form:f.name}));}catch(_){}}});
+  function confirmation(){if(location.pathname.replace(/\/$/,'')!=='/thank-you')return;try{var raw=sessionStorage.getItem('bcq_pending_confirmation');sessionStorage.removeItem('bcq_pending_confirmation');var pending=JSON.parse(raw||'null');if(pending&&Date.now()-pending.time>=0&&Date.now()-pending.time<600000&&['home-service-quote','roofing-quote'].includes(pending.form))track('quote_confirmation_view',{form_name:pending.form,page_path:location.pathname});}catch(_){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',confirmation);else confirmation();
 })();

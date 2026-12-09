@@ -27,8 +27,9 @@ export function selectContractor({ city, category, detail }) {
     if (!cityMatch) return false;
 
     const categoryMatch = contractor.categories.some((c) => normalize(c) === categoryNorm);
-    const detailMatch = contractor.detailKeywords.some((keyword) => detailNorm.includes(normalize(keyword)));
+    const detailMatch = (contractor.detailKeywords || []).some((keyword) => detailNorm.includes(normalize(keyword)));
 
-    return categoryMatch || detailMatch;
+    // Require the registered category; free-text keywords must never widen consent or coverage.
+    return categoryMatch && (!contractor.detailKeywords?.length || detailMatch);
   }) || null;
 }

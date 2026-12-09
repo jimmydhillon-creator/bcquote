@@ -25,7 +25,7 @@ export default {
     const lead = extractLead(event?.data || {});
 
     // Ignore contact forms/unrelated submissions and never route without homeowner consent.
-    if (!lead.city || (!lead.category && !lead.detail)) return;
+    if (!lead.city || !lead.category || !lead.phone || !lead.name) return;
     if (!lead.consent) {
       console.warn("BC Quote contractor dispatch skipped: contact-sharing consent missing.");
       return;
@@ -94,7 +94,7 @@ export default {
         "Status": "SMS ERROR",
         "Dispatch Error": String(error?.message || error).slice(0, 500),
       }).catch(() => {});
-      console.error(`BC Quote contractor SMS failed for ${leadId}:`, error);
+      console.error(`BC Quote contractor SMS failed for ${leadId}. Review protected provider records.`);
     }
   },
 };

@@ -54,10 +54,11 @@ export default async function handler(request) {
     const fields = record.fields || {};
     const assignedPhone = normalizePhone(fields["Contractor Phone"] || "");
     if (!from || !assignedPhone || from !== assignedPhone) {
-      console.warn(`Unauthorized CLAIM attempt for ${leadId} from ${from || "unknown"}.`);
+      console.warn(`Unauthorized CLAIM attempt for ${leadId}.`);
       return xml("BCQuote: this phone number is not assigned to that lead.");
     }
 
+    if (fields.Consent !== true) return xml("BCQuote: contact sharing is not authorized for this request.");
     const status = String(fields.Status || "").toUpperCase();
     if (status === "CLAIMED") {
       return xml(`BCQuote: ${leadId} has already been claimed. Check the earlier contact-details message.`);
@@ -90,7 +91,7 @@ export default async function handler(request) {
 
     return xml(contact);
   } catch (error) {
-    console.error("BC Quote inbound CLAIM error:", error);
+    console.error("BC Quote inbound CLAIM error; review protected provider records.");
     return xml("BCQuote: we couldn't process that claim just now. Please try again shortly.");
   }
 }

@@ -22,7 +22,7 @@ export function normalizePhone(value) {
 
 export function consentGiven(value) {
   const v = String(value ?? "").trim().toLowerCase();
-  return ["true", "yes", "on", "1", "checked", "i agree"].includes(v) || Boolean(value === true);
+  return ["true", "yes", "on", "1", "checked", "i agree", "yes - phone, text or email about this project"].includes(v) || Boolean(value === true);
 }
 
 export function extractLead(data = {}) {
